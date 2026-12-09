@@ -57,16 +57,27 @@ class WineVisualizer(wx.Frame):
         self.Centre()
         self.Show()
 
+
     def load_dataset(self, event):
         try:
             self.data = pd.read_csv("wine.csv", header=None)
 
             self.message.SetLabel(
                 "Dataset loaded! Total rows: " + str(len(self.data))
-            )
+        )
 
         except FileNotFoundError:
+            self.data = None
             wx.MessageBox("Wine file not found!")
+
+        except pd.errors.ParserError:
+            self.data = None
+            wx.MessageBox("There is a problem reading the CSV file!")
+
+        except Exception as error:
+            self.data = None
+            wx.MessageBox("An error occurred: " + str(error))
+
 
     def show_summary(self, event):
 
