@@ -20,6 +20,7 @@
 #4. Installation Instructions
   Make sure Python is installed on your computer.
   Download the Wine Dataset and save it as wine.csv in the project folder.
+  Install the required libraries using the terminal: pip install numpy pandas matplotlib wxPython
 
 #5. How to Run the Application 
   1. Open the project folder in VS Code.
